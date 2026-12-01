@@ -145,10 +145,7 @@ echo "Detecting installed coding-agent CLIs..."
 
 # Format: integration name|binary candidates|display name
 set -l agent_integrations \
-    "claude|claude|Claude Code" \
-    "codex|codex|OpenAI Codex CLI" \
     "cursor|cursor-agent|Cursor CLI" \
-    "opencode|opencode|OpenCode" \
     "grok|grok|Grok CLI" \
     "pi|pi|Pi" \
     "kimi|kimi kimi-cli|Kimi CLI" \
@@ -293,6 +290,6 @@ echo "  herdr                         Start or attach to Herdr"
 echo "  herdr server stop             Stop the background server"
 echo "  herdr integration status      Check integration state"
 echo "  herdr server reload-config    Reload config after edits"
-echo "  ~/.config/herdr/scripts/start-agent-hidden.fish opencode"
+echo "  ~/.config/herdr/scripts/start-agent-hidden.fish pi"
 echo
 echo "Herdr installation finished successfully."

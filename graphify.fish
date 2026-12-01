@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 # === graphify.fish ===
 # Purpose: Install Graphify (codebase → queryable knowledge graph) on CachyOS (Arch Linux)
-# Includes: mise or uv owner check, graphifyy[pdf,video,mcp] CLI, OpenCode skill registration
+# Includes: mise or uv owner check and graphifyy[pdf,video,mcp] CLI
 # Author: theoneandonlywoj
 
 echo "🕸  Starting Graphify setup..."
@@ -84,23 +84,9 @@ else
     exit 1
 end
 
-# === 5. Register the /graphify skill with OpenCode ===
-echo "⚙  Registering /graphify skill with OpenCode..."
-graphify install --platform opencode
-if test $status -ne 0
-    echo "⚠  Skill registration failed. Retry manually: graphify install --platform opencode"
-else
-    echo "✅ /graphify skill registered with OpenCode."
-end
-
-# === 6. Usage guide ===
+# === 5. Usage guide ===
 echo
 echo "🚀 Graphify setup complete!"
-echo
-echo "💡 Usage inside OpenCode:"
-echo "   /graphify .                  → Map current project into a knowledge graph"
-echo "   /graphify . --update         → Re-extract only changed files"
-echo "   /graphify query \"...\"        → Ask a question against the graph"
 echo
 echo "📂 Output (graphify-out/):"
 echo "   graph.html                   → Interactive graph (open in any browser)"
@@ -116,6 +102,5 @@ echo "🔌 MCP server (mcp extra installed):"
 echo "   python -m graphify.serve graphify-out/graph.json"
 echo
 echo "🧹 Uninstall:"
-echo "   graphify uninstall           → Remove skill from AI assistants"
 echo "   mise unuse -g pypi:graphifyy  → Remove the CLI (mise)"
 echo "   uv tool uninstall graphifyy  → Remove the CLI (uv)"

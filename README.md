@@ -110,7 +110,7 @@ The **Rerun** column says what a second run does:
 | `./elixir_and_erlang.fish` | mise | update | Pinned versions of Erlang & Elixir via Mise |
 | `./emacs.fish` | pacman / AUR | legacy | Emacs 30 |
 | `./epub_reader.fish` | pacman | legacy | Free epub reader |
-| `./executor.fish` | npm via mise | update | Executor (MCP gateway for coding agents) |
+| `./executor.fish` | npm via mise | update | Executor (MCP gateway with optional setup for Claude Code, Gemini CLI, and Cursor) |
 | `./exiftool.fish` | pacman | legacy | ExifTool |
 | `./ffmpeg.fish` | pacman | legacy | FFmpeg multimedia framework |
 | `./filezilla.fish` | pacman | legacy | FileZilla (FTP client) |
@@ -123,7 +123,6 @@ The **Rerun** column says what a second run does:
 | `./gitleaks.fish` | pacman / AUR / mise | legacy | gitleaks (secret detection tool) |
 | `./glances.fish` | pacman / pip | legacy | glances system monitoring tool |
 | `./gmic.fish` | pacman | legacy | G'MIC (GREYC's Magic Image Converter) |
-| `./godclaude-setup.fish` | mise + npx | legacy | Require Mise and Claude Code, ensure npx/gsd, add godclaude alias |
 | `./godot.fish` | pacman | skip | Godot game engine |
 | `./google_chrome.fish` | AUR | skip | Google Chrome |
 | `./google_cloud_sdk.fish` | pacman / AUR | legacy | Google Cloud SDK (install or update) |
@@ -237,12 +236,13 @@ chmod +x herdr.fish
 The installer preserves an existing `~/.config/herdr/config.toml`. The custom
 configuration adds `prefix+ctrl+w` for a four-tab workspace and
 `prefix+ctrl+a` for starting an agent in a new background workspace without
-stealing focus from the current terminal.
+stealing focus from the current terminal. That shortcut starts Pi when its CLI
+is installed.
 
 Start a hidden agent manually:
 
 ```sh
-~/.config/herdr/scripts/start-agent-hidden.fish opencode reviewer ~/project
+~/.config/herdr/scripts/start-agent-hidden.fish pi reviewer ~/project
 ```
 
 Deploy or manage the repository's Herdr config with make (backups go to
@@ -323,6 +323,10 @@ To add a new tool:
 2. Test locally.
 3. Add its row to the Manual command catalog in this README.
 4. Open a pull request.
+
+See the project conventions for [GitHub Issues](docs/agents/issue-tracker.md),
+[triage labels](docs/agents/triage-labels.md), and
+[domain documentation](docs/agents/domain.md).
 
 ## 📄 License
 

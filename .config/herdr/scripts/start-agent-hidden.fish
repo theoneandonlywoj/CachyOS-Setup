@@ -5,14 +5,10 @@
 set -l kind
 if test (count $argv) -gt 0
     set kind (string lower -- "$argv[1]")
-else if command -q opencode
-    set kind opencode
-else if command -q claude
-    set kind claude
-else if command -q codex
-    set kind codex
+else if command -q pi
+    set kind pi
 else
-    echo "No supported agent CLI found. Pass an agent kind explicitly."
+    echo "Pi CLI not found. Pass an agent kind explicitly."
     exit 1
 end
 

@@ -67,11 +67,8 @@ if test -t 0
     # Format: method|binary candidates|display name
     set -l agent_integrations \
         "claude|claude|Claude Code" \
-        "codex|codex|OpenAI Codex CLI" \
         "gemini|gemini|Gemini CLI" \
-        "add-mcp|cursor-agent cursor|Cursor" \
-        "add-mcp|opencode|OpenCode"
-    set -l add_mcp_pending
+        "cursor|cursor-agent cursor|Cursor"
 
     for entry in $agent_integrations
         set -l fields (string split '|' "$entry")
@@ -91,7 +88,7 @@ if test -t 0
             continue
         end
 
-        if test "$method" != add-mcp; and $found_bin mcp list 2>/dev/null | grep -qw executor
+        if test "$method" != cursor; and $found_bin mcp list 2>/dev/null | grep -qw executor
             echo "  $agent_label already has the Executor MCP server. Skipping."
             set -a configured_agents "$agent_label"
             continue
@@ -106,28 +103,15 @@ if test -t 0
         switch $method
             case claude
                 claude mcp add --transport http --scope user executor $mcp_url
-            case codex
-                codex mcp add executor -- executor mcp
             case gemini
                 gemini mcp add --transport http executor $mcp_url
-            case add-mcp
-                set -a add_mcp_pending "$agent_label"
-                continue
+            case cursor
+                mise exec -- npx -y add-mcp $mcp_url --transport http --name executor --agent cursor
         end
         if test $status -eq 0
             set -a configured_agents "$agent_label"
         else
             set -a warned_agents "$agent_label"
-        end
-    end
-
-    if test (count $add_mcp_pending) -gt 0
-        # add-mcp detects the clients itself and writes the entry into each config.
-        mise exec -- npx -y add-mcp $mcp_url --transport http --name executor
-        if test $status -eq 0
-            set -a configured_agents $add_mcp_pending
-        else
-            set -a warned_agents $add_mcp_pending
         end
     end
 

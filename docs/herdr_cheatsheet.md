@@ -39,7 +39,7 @@ Installed to `~/.config/herdr/scripts/` by `./herdr.fish` or `make herdr-global-
 | Script | Use |
 | --- | --- |
 | `new-workspace-3-tabs.fish` | Popup behind `prefix+ctrl+w`: creates a workspace with four tabs |
-| `start-agent-hidden.fish` | Behind `prefix+ctrl+a`; also `~/.config/herdr/scripts/start-agent-hidden.fish opencode reviewer ~/project` |
+| `start-agent-hidden.fish` | Starts Pi with `prefix+ctrl+a` when installed. To choose the agent explicitly, run `~/.config/herdr/scripts/start-agent-hidden.fish pi reviewer ~/project` with the desired kind. |
 | `workspace-status.fish` | Prints the workspace's user, location and git branch |
 
 ## Make targets

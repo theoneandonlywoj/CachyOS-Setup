@@ -4,7 +4,7 @@
 
 ## Scope
 
-- No skill arguments: inspect all local `.claude/skills/` and `.opencode/skills/` directories.
+- No skill arguments: inspect all local `.claude/skills/` directories.
 - Skill names or paths: narrow the target set to matching paired skills.
 - `--all`: include conversations from every repository; without it, include the current Git root and descendants only.
 - The time window is a rolling 168 hours captured at run start.
@@ -19,11 +19,7 @@ The helper resolves the repository by running `git rev-parse --show-toplevel` fr
 Set `REFLECT_HELPER` to the helper in the invoking skill directory:
 
 ```bash
-# Claude Code
 REFLECT_HELPER=.claude/skills/reflect/scripts/reflect
-
-# OpenCode
-REFLECT_HELPER=.opencode/skills/reflect/scripts/reflect
 ```
 
 Run the deterministic checks first:
@@ -32,7 +28,7 @@ Run the deterministic checks first:
 bash "$REFLECT_HELPER" check --config .claude/skills/reflect/.env
 ```
 
-Use the invoking harness's `.env` path for OpenCode. If a dependency is missing, stop, show the suggested installation command, and wait for the user to install it before rerunning.
+If a dependency is missing, stop, show the suggested installation command, and wait for the user to install it before rerunning.
 
 Start a new run:
 

@@ -3,9 +3,8 @@
 The invoking harness reads configuration from its own skill directory:
 
 - Claude Code: `.claude/skills/reflect/.env`
-- OpenCode: `.opencode/skills/reflect/.env`
 
-Copy the matching `.env.example` to `.env` when local overrides are needed. The `.env` file is ignored by Git and must contain paths and behavior settings only, never credentials.
+Copy `.env.example` to `.env` when local overrides are needed. The `.env` file is ignored by Git and must contain paths and behavior settings only, never credentials.
 
 ## Variables
 
